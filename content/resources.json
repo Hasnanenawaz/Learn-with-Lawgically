@@ -1,0 +1,110 @@
+{
+  "categories": [
+    {
+      "id": "internships",
+      "number": "01",
+      "title": "Internships",
+      "icon": "briefcase",
+      "blurb": "Finding, applying for and making the most of internships at law firms and in-house teams.",
+      "items": [
+        { "label": "Where to look for openings" },
+        { "label": "Application timeline template" },
+        { "label": "First-week checklist" }
+      ]
+    },
+    {
+      "id": "cv-cold-emails",
+      "number": "02",
+      "title": "CV & cold emails",
+      "icon": "mail",
+      "blurb": "Structuring a one-page legal CV and writing cold emails people actually reply to.",
+      "items": [
+        { "label": "One-page CV template" },
+        { "label": "Cold email structure" },
+        { "label": "Follow-up etiquette" }
+      ]
+    },
+    {
+      "id": "skills",
+      "number": "03",
+      "title": "Skills",
+      "icon": "pen-tool",
+      "blurb": "The practical skills corporate teams expect: research, drafting and clear legal writing.",
+      "items": [
+        { "label": "Legal research basics" },
+        { "label": "Drafting fundamentals" },
+        { "label": "Reading a contract" }
+      ]
+    },
+    {
+      "id": "career-paths",
+      "number": "04",
+      "title": "Career paths",
+      "icon": "compass",
+      "blurb": "Law firms, in-house, policy and beyond: how the different corporate law routes compare.",
+      "items": [
+        { "label": "Law firm vs in-house" },
+        { "label": "Practice areas explained" },
+        { "label": "Planning year by year" }
+      ]
+    }
+  ],
+  "library": [
+    {
+      "id": "r1",
+      "category": "internships",
+      "type": "Guide",
+      "title": "[Placeholder] Where to find corporate law internships",
+      "status": "coming-soon"
+    },
+    {
+      "id": "r2",
+      "category": "internships",
+      "type": "Template",
+      "title": "[Placeholder] Internship application tracker",
+      "status": "coming-soon"
+    },
+    {
+      "id": "r3",
+      "category": "cv-cold-emails",
+      "type": "Template",
+      "title": "[Placeholder] One-page legal CV",
+      "status": "coming-soon"
+    },
+    {
+      "id": "r4",
+      "category": "cv-cold-emails",
+      "type": "Guide",
+      "title": "[Placeholder] Anatomy of a cold email",
+      "status": "coming-soon"
+    },
+    {
+      "id": "r5",
+      "category": "skills",
+      "type": "Checklist",
+      "title": "[Placeholder] Legal research checklist",
+      "status": "coming-soon"
+    },
+    {
+      "id": "r6",
+      "category": "skills",
+      "type": "Guide",
+      "title": "[Placeholder] Drafting a basic NDA",
+      "status": "coming-soon"
+    },
+    {
+      "id": "r7",
+      "category": "career-paths",
+      "type": "Guide",
+      "title": "[Placeholder] Law firm or in-house?",
+      "status": "coming-soon"
+    },
+    {
+      "id": "r8",
+      "category": "career-paths",
+      "type": "Checklist",
+      "title": "[Placeholder] Five-year law school roadmap",
+      "status": "coming-soon"
+    }
+  ]
+}
