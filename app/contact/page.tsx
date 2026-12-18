@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
+import { ContactSection } from "@/components/home/contact-section";
 import { PageHero } from "@/components/site/page-hero";
-import { StageNote } from "@/components/site/stage-note";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Questions about internships, feedback on a resource, or an idea for the podcast — write to Hasnane Nawaz.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -20,9 +22,10 @@ export default function ContactPage() {
             talk.
           </em>,
         ]}
-        lead="Questions about internships, feedback on a resource, or an idea for the podcast. I&rsquo;d love to hear it."
+        lead="Questions about internships, feedback on a resource, or an idea for the podcast: I’d love to hear it."
       />
-      <StageNote>Contact form and details — added in Stage 5</StageNote>
+
+      <ContactSection variant="page" />
     </>
   );
 }

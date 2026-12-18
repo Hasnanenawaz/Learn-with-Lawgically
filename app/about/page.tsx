@@ -9,12 +9,14 @@ import { PlaceholderTag } from "@/components/site/placeholder-tag";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeader, SwappingArrow } from "@/components/site/section-header";
 import { PROJECTS } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Hasnane Nawaz is a law student and the founder of Lawgically, a space helping Indian law students — especially first-generation lawyers — get into corporate law.",
-};
+  path: "/about",
+});
 
 const PILLARS = [
   {

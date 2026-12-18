@@ -37,7 +37,7 @@ export function FeaturedEpisode({ episode }: { episode: Episode }) {
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-brass">
             Featured episode
           </span>
-          <PlaceholderTag tone="dark" />
+          {episode.placeholder ? <PlaceholderTag tone="dark" /> : null}
         </div>
 
         <h3 className="font-serif text-3xl leading-tight sm:text-4xl">
@@ -54,7 +54,8 @@ export function FeaturedEpisode({ episode }: { episode: Episode }) {
         ) : null}
 
         <p className="text-sm text-paper/70">
-          Suggested topic: <span className="text-paper">{episode.topic}</span>
+          {episode.placeholder ? "Suggested topic: " : "Topic: "}
+          <span className="text-paper">{episode.topic}</span>
           {" · With "}
           {episode.guest}
         </p>

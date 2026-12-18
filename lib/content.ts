@@ -20,6 +20,7 @@ function readCollection<T>(folder: string): { slug: string; data: T; content: st
 
   return fs
     .readdirSync(dir)
+    .sort()
     .filter((file) => file.endsWith(".mdx") || file.endsWith(".md"))
     .map((file) => {
       const raw = fs.readFileSync(path.join(dir, file), "utf8");
@@ -41,10 +42,11 @@ export function getAllPosts(includeDrafts = false): Post[] {
     .sort((a, b) => {
       const aTime = Date.parse(a.date);
       const bTime = Date.parse(b.date);
-      if (Number.isNaN(aTime) && Number.isNaN(bTime)) return 0;
+      const byOrder = (a.order ?? Infinity) - (b.order ?? Infinity);
+      if (Number.isNaN(aTime) && Number.isNaN(bTime)) return byOrder || 0;
       if (Number.isNaN(aTime)) return 1;
       if (Number.isNaN(bTime)) return -1;
-      return bTime - aTime;
+      return bTime - aTime || byOrder || 0;
     });
 }
 

@@ -44,9 +44,11 @@ export function PostCard({ post }: { post: Post }) {
         {post.excerpt}
       </p>
 
-      <div className="mt-4">
-        <PlaceholderTag tone="light" />
-      </div>
+      {post.placeholder ? (
+        <div className="mt-4">
+          <PlaceholderTag tone="light" />
+        </div>
+      ) : null}
     </Link>
   );
 }

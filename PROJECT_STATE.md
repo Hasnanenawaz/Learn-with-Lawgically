@@ -29,16 +29,31 @@ or dates that were not supplied. Use visible placeholders, e.g.
 | 1 | Setup, tokens, fonts, navbar/footer, all routes | **Done, verified** |
 | 2 | Home sections + content layer + contact form | **Done, verified** |
 | 3 | Resources page, About, AI & Law + article template | **Done, verified** |
-| 4 | Blog & Podcast lists + detail pages (MDX) | Next |
-| 5 | Dedicated Contact page, 404 | Partly done (form exists) |
-| 6 | SEO, OG, sitemap, robots, JSON-LD, Vercel | Not started |
+| 4 | Blog & Podcast lists + detail pages (MDX) | **Done, verified 2026-12-19** |
+| 5 | Dedicated Contact page, 404 | **Done, verified 2026-12-19** |
+| 6 | SEO (per-page OG + canonical, OG image, sitemap, robots), Vercel docs | **Done, verified 2026-12-19** |
 
-**Resume here: Stage 4 (Blog and podcast).** Stage 3 is verified: build green
-(prerender of 8 static routes + 4 `/ai-law/[slug]` pages), console clean and
-exactly one `h1` per route (`node tools/reference/audit.js`), screenshots of
-`/resources`, `/about`, `/ai-law` and `/ai-law/contract-review` compared against
-reference captures in `shots/refsite/`. Library filter verified by clicking the
-pill row (8 → 2 → 8 rows).
+**Ready to deploy — see `DEPLOY.md`.** Build green: 27 static pages (4 blog posts,
+6 episodes, 4 AI essays), every internal link returns 200, one `h1` per page, no
+console errors, no horizontal scroll at 390px.
+
+Changes on 2026-12-19:
+- `/blog` (category pills from the reference) and `/blog/[slug]`; `/podcast`
+  ("Listen on" row, featured episode, all episodes) and `/podcast/[slug]` (player in
+  hero, listen links only when set, show notes, prev/next). Detail pages reuse the
+  AI & Law article layout (the reference has no detail pages).
+- `/contact` reuses `ContactSection variant="page"`; `app/not-found.tsx` designed 404.
+- `placeholder: true` frontmatter flag drives the "Placeholder" badges, "Suggested
+  topic" wording and Draft banners, so real content drops them automatically.
+- `order` frontmatter on posts keeps the reference order while dates are placeholders.
+- `lib/metadata.ts` `pageMetadata()` on every page; `app/opengraph-image.tsx`,
+  `app/sitemap.ts`, `app/robots.ts`.
+- `SITE.url`: `NEXT_PUBLIC_SITE_URL` → Vercel production domain → localhost
+  (the old default pointed at the separate lawgically.vercel.app project).
+- Removed the half-wired Turnstile check (no widget on the form), `StageNote`,
+  duplicate `portrait.jpeg`, `build.log`. Portrait resized to 1200×1600 (133 KB).
+- Field error ids now match the inputs' `aria-describedby`.
+- `PODCAST_LINKS` in `lib/site.ts` for the show-level Spotify/Apple/YouTube links.
 
 Each stage still ends with:
 

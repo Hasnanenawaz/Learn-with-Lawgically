@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 import { MdxBody } from "@/components/content/mdx-body";
 import { PlaceholderTag } from "@/components/site/placeholder-tag";
 import { getAllAiArticles, getAiArticleBySlug } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -22,15 +23,12 @@ export async function generateMetadata({
   const article = getAiArticleBySlug(slug);
   if (!article) return {};
 
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.topic,
-    openGraph: {
-      title: article.title,
-      description: article.topic,
-      type: "article",
-    },
-  };
+    path: `/ai-law/${article.slug}`,
+    type: "article",
+  });
 }
 
 export default async function AiArticlePage({
@@ -81,7 +79,7 @@ export default async function AiArticlePage({
             <span className="uppercase tracking-[0.18em] text-brass">
               {article.kicker}
             </span>
-            <PlaceholderTag tone="dark" />
+            {article.placeholder ? <PlaceholderTag tone="dark" /> : null}
           </div>
 
           <h1 className="mt-6 max-w-4xl font-serif text-4xl leading-[1.04] tracking-tight text-balance sm:text-5xl lg:text-6xl">
@@ -89,7 +87,8 @@ export default async function AiArticlePage({
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70">
-            Suggested topic: {article.topic}
+            {article.placeholder ? "Suggested topic: " : null}
+            {article.topic}
           </p>
 
           <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-paper/50">
@@ -100,16 +99,18 @@ export default async function AiArticlePage({
 
       <section className="section bg-paper">
         <div className="container-x">
-          <div className="mx-auto mb-12 flex max-w-3xl flex-col gap-3 rounded-2xl border border-dashed border-brass-deep/40 bg-paper-tint/70 p-5 text-sm text-ink/70">
-            <PlaceholderTag className="self-start">Draft</PlaceholderTag>
-            <p>
-              This essay is a placeholder. Replace{" "}
-              <code className="font-mono text-[13px] text-navy">
-                content/ai/{article.slug}.mdx
-              </code>{" "}
-              with the finished piece — the layout stays the same.
-            </p>
-          </div>
+          {article.placeholder ? (
+            <div className="mx-auto mb-12 flex max-w-3xl flex-col gap-3 rounded-2xl border border-dashed border-brass-deep/40 bg-paper-tint/70 p-5 text-sm text-ink/70">
+              <PlaceholderTag className="self-start">Draft</PlaceholderTag>
+              <p>
+                This essay is a placeholder. Replace{" "}
+                <code className="font-mono text-[13px] text-navy">
+                  content/ai/{article.slug}.mdx
+                </code>{" "}
+                with the finished piece — the layout stays the same.
+              </p>
+            </div>
+          ) : null}
 
           <article>
             <MdxBody source={article.content} />

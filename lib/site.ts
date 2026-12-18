@@ -1,3 +1,24 @@
+/**
+ * The address this site is served from, used for canonical links, the sitemap,
+ * robots.txt and Open Graph tags.
+ *
+ * 1. NEXT_PUBLIC_SITE_URL, if you set it (do this once you have a custom domain).
+ * 2. Otherwise, on Vercel, the project's production domain, which Vercel provides
+ *    automatically.
+ * 3. Otherwise http://localhost:3000 for local development.
+ */
+function siteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+
+  const vercel =
+    process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ??
+    process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return `https://${vercel}`;
+
+  return "http://localhost:3000";
+}
+
 export const SITE = {
   name: "Learn with Lawgically",
   shortName: "Lawgically",
@@ -7,7 +28,7 @@ export const SITE = {
   description:
     "Learn with Lawgically by Hasnane Nawaz: practical guidance on internships, CVs, cold emails and the skills corporate law teams look for — written for Indian law students, especially first-generation lawyers.",
   email: "hasnanenawaz@gmail.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lawgically.vercel.app",
+  url: siteUrl(),
   linkedin: "https://www.linkedin.com/in/hasnane-nawaz-19ba32294/",
   linkedinCompany: "https://www.linkedin.com/company/108606028",
 } as const;
@@ -74,6 +95,16 @@ export const PROJECTS: Project[] = [
     domain: "durgbhilaiflats.vercel.app",
     note: "[Add a one-line description]",
   },
+];
+
+/**
+ * Where the podcast can be heard. Leave `href` empty until the show is live —
+ * the Podcast page then shows a "[link]" placeholder for that platform.
+ */
+export const PODCAST_LINKS: { id: string; label: string; href: string }[] = [
+  { id: "spotify", label: "Spotify", href: "" },
+  { id: "apple", label: "Apple Podcasts", href: "" },
+  { id: "youtube", label: "YouTube", href: "" },
 ];
 
 export const FOOTER_BLURB =

@@ -14,7 +14,7 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
         >
           {episode.number}
         </span>
-        <PlaceholderTag tone="light" />
+        {episode.placeholder ? <PlaceholderTag tone="light" /> : null}
       </div>
 
       <h3 className="mt-8 font-serif text-2xl leading-snug text-navy">
@@ -27,7 +27,8 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
       </h3>
 
       <p className="mt-3 text-sm leading-relaxed text-ink/70">
-        Suggested topic: {episode.topic}
+        {episode.placeholder ? "Suggested topic: " : null}
+        {episode.topic}
       </p>
 
       <div className="mt-auto flex items-center justify-between border-t border-navy/10 pt-6">

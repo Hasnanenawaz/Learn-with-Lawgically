@@ -30,7 +30,7 @@ export function AiArticleCard({
           <FileText aria-hidden="true" className="size-3.5 text-brass" />
           {article.file}
         </span>
-        <PlaceholderTag tone="dark" />
+        {article.placeholder ? <PlaceholderTag tone="dark" /> : null}
       </div>
 
       <p className="mt-8 font-mono text-xs uppercase tracking-[0.22em] text-brass">
@@ -47,7 +47,8 @@ export function AiArticleCard({
       </h3>
 
       <p className="mt-3 text-sm leading-relaxed text-paper/70">
-        Suggested topic: {article.topic}
+        {article.placeholder ? "Suggested topic: " : null}
+        {article.topic}
       </p>
 
       <div className="mt-auto flex items-center justify-between pt-8 font-mono text-xs text-paper/60">

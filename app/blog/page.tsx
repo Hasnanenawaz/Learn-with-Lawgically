@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 
+import { PostGrid } from "@/components/blog/post-grid";
 import { PageHero } from "@/components/site/page-hero";
-import { StageNote } from "@/components/site/stage-note";
+import { getAllPosts, getPostCategories } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
     "Practical writing on internships, careers and corporate law skills for Indian law students.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
+  const posts = getAllPosts();
+  const categories = getPostCategories();
+
   return (
     <>
       <PageHero
@@ -22,7 +28,12 @@ export default function BlogPage() {
         ]}
         lead="Practical writing on internships, careers and corporate law skills. Post titles and dates below are placeholders."
       />
-      <StageNote>Post grid and post pages — added in Stage 4</StageNote>
+
+      <section className="section bg-paper">
+        <div className="container-x">
+          <PostGrid posts={posts} categories={categories} />
+        </div>
+      </section>
     </>
   );
 }

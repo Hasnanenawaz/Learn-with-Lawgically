@@ -6,8 +6,18 @@ export type PostFrontmatter = {
   date: string;
   /** Display string, e.g. "6 min read" or "[x] min read" */
   readTime: string;
+  /**
+   * Optional position used when posts have no real date yet (lower comes first).
+   * Posts with real dates are always listed newest first.
+   */
+  order?: number;
   image?: string;
   imageAlt?: string;
+  /**
+   * true while the entry is still a placeholder. Shows the "Placeholder" badge
+   * and the "Suggested topic" wording. Delete the line when the real content lands.
+   */
+  placeholder?: boolean;
   draft?: boolean;
 };
 
@@ -29,6 +39,11 @@ export type EpisodeFrontmatter = {
   apple?: string;
   youtube?: string;
   featured?: boolean;
+  /**
+   * true while the entry is still a placeholder. Shows the "Placeholder" badge
+   * and the "Suggested topic" wording. Delete the line when the real content lands.
+   */
+  placeholder?: boolean;
   draft?: boolean;
 };
 
@@ -44,6 +59,11 @@ export type AiArticleFrontmatter = {
   readTime: string;
   /** File name shown on the article card, e.g. "contract_review.md" */
   file: string;
+  /**
+   * true while the entry is still a placeholder. Shows the "Placeholder" badge
+   * and the "Suggested topic" wording. Delete the line when the real content lands.
+   */
+  placeholder?: boolean;
   draft?: boolean;
 };
 

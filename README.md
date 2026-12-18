@@ -52,47 +52,44 @@ Layout helpers live in `app/globals.css`: `.container-x`, `.section`, `.grain`,
 ## Content
 
 Nothing on this site is invented. Every title, guest, date and statistic that has
-not been supplied is rendered as a visible placeholder (`[Episode title placeholder]`,
-`[Guest name]`, `[Publish date]`, `[Add a one-line description]`).
+not been supplied is a visible placeholder (`[Episode title placeholder]`, `[Guest name]`,
+`[Publish date]`, `[Add a one-line description]`).
 
-Content will live in:
+Add or edit files — no layout changes needed:
 
-```
-content/
-├─ posts/      blog posts (MDX + frontmatter)
-├─ episodes/   podcast episodes (MDX + frontmatter)
-├─ ai/         AI & Law essays (MDX + frontmatter)
-└─ resources.json
-```
+| What | Where | Notes |
+| --- | --- | --- |
+| Blog post | `content/posts/<slug>.mdx` | frontmatter: `title`, `category`, `excerpt`, `date` (yyyy-mm-dd), `readTime`, optional `image`, `imageAlt` |
+| Podcast episode | `content/episodes/<slug>.mdx` | `number`, `title`, `topic`, `guest`, `duration`, optional `summary`, `audioUrl`, `spotify`, `apple`, `youtube`, `featured` |
+| AI & Law essay | `content/ai/<slug>.mdx` | `kicker`, `title`, `topic`, `readTime`, `file` |
+| Resources | `content/resources.json` | categories + library entries |
+| Podcast platform links | `lib/site.ts` → `PODCAST_LINKS` | empty `href` shows a "[link]" placeholder |
 
-Adding an entry means adding a file — no layout edits.
+The file name becomes the URL (`content/posts/my-post.mdx` → `/blog/my-post`).
+Each placeholder file has `placeholder: true` — delete that line when you put the real
+content in, and the "Placeholder" badges and "Suggested topic" wording disappear.
+Add `draft: true` to hide an entry from the site.
 
 ---
 
 ## Environment variables
 
-See `.env.example`. Only the contact form needs secrets:
+See `.env.example`.
 
-| Variable | Purpose |
-| --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | canonical URL, sitemap, Open Graph |
-| `RESEND_API_KEY` | server-side email sending |
-| `CONTACT_TO_EMAIL` | inbox that receives the form |
-| `CONTACT_FROM_EMAIL` | verified sender in Resend |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | optional spam protection |
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | yes | server-side email sending for the contact form |
+| `CONTACT_TO_EMAIL` | yes | inbox that receives the form (`hasnanenawaz@gmail.com`) |
+| `CONTACT_FROM_EMAIL` | yes | sender; `onboarding@resend.dev` until a domain is verified in Resend |
+| `NEXT_PUBLIC_SITE_URL` | once you have a custom domain | canonical links, sitemap, robots, social previews. On Vercel it falls back to the project's production domain. |
 
 Never commit `.env.local`.
 
+Spam protection on the form: hidden honeypot field, 3-second minimum fill time and a
+per-connection rate limit (5 messages / 10 minutes).
+
 ---
 
-## Build status
+## Deploying
 
-- [x] **Stage 1** — setup, design tokens, fonts, navbar, footer, smooth scroll, all routes
-- [ ] **Stage 2** — home page sections
-- [ ] **Stage 3** — resources, about, AI & Law
-- [ ] **Stage 4** — blog and podcast (list + detail pages)
-- [ ] **Stage 5** — contact form, 404
-- [ ] **Stage 6** — SEO, Open Graph, sitemap, robots, deployment
-
-`components/site/stage-note.tsx` marks page bodies that arrive in a later stage.
-It is deleted before launch.
+See [`DEPLOY.md`](./DEPLOY.md).

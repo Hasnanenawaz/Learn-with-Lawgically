@@ -7,12 +7,14 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeader } from "@/components/site/section-header";
 import { getResources } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Resources",
   description:
     "Guides, templates and checklists for internships, CVs and cold emails, practical skills and career paths in corporate law.",
-};
+  path: "/resources",
+});
 
 /** The reference staggers a 7/5, 5/7 rhythm across the 12-column grid. */
 const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];

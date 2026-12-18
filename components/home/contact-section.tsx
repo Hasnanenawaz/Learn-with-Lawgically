@@ -1,19 +1,35 @@
 import { Mail } from "lucide-react";
 
 import { ContactForm } from "@/components/forms/contact-form";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { LinkedInIcon } from "@/components/site/icons";
 import { MaskLines } from "@/components/site/mask-lines";
 import { MasksHeaderEyebrow } from "@/components/site/section-eyebrow";
 import { Reveal } from "@/components/site/reveal";
 import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-export function ContactSection() {
+/**
+ * `variant="home"` is the numbered section on the home page;
+ * `variant="page"` is the body of /contact (plain eyebrow, larger heading).
+ */
+export function ContactSection({
+  variant = "home",
+}: {
+  variant?: "home" | "page";
+}) {
+  const isPage = variant === "page";
+
   return (
     <section id="contact" className="section bg-paper">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal>
-            <MasksHeaderEyebrow number="06">Get in touch</MasksHeaderEyebrow>
+            {isPage ? (
+              <Eyebrow>Get in touch</Eyebrow>
+            ) : (
+              <MasksHeaderEyebrow number="06">Get in touch</MasksHeaderEyebrow>
+            )}
           </Reveal>
 
           <MaskLines
@@ -23,7 +39,10 @@ export function ContactSection() {
               "Questions, ideas,",
               <em key="accent">or just hello.</em>,
             ]}
-            className="mt-5 font-serif text-4xl leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]"
+            className={cn(
+              "mt-5 font-serif text-4xl leading-[1.05] tracking-tight text-navy sm:text-5xl",
+              isPage ? "lg:text-6xl" : "lg:text-[3.5rem]",
+            )}
           />
 
           <div>

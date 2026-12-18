@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
 
 const initialState: ContactState = { status: "idle" };
 
-function FieldError({ children }: { children?: string }) {
+function FieldError({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
-    <p className="mt-2 text-[11px] text-red-600/90" role="alert">
+    <p id={id} className="mt-2 text-[11px] text-red-600/90" role="alert">
       {children}
     </p>
   );
@@ -86,7 +86,7 @@ export function ContactForm({ className }: { className?: string }) {
             aria-describedby={errors.name ? "name-error" : undefined}
             required
           />
-          <FieldError>{errors.name}</FieldError>
+          <FieldError id="name-error">{errors.name}</FieldError>
         </div>
 
         <div>
@@ -102,7 +102,7 @@ export function ContactForm({ className }: { className?: string }) {
             aria-describedby={errors.email ? "email-error" : undefined}
             required
           />
-          <FieldError>{errors.email}</FieldError>
+          <FieldError id="email-error">{errors.email}</FieldError>
         </div>
 
         <div className="sm:col-span-2">
@@ -116,7 +116,7 @@ export function ContactForm({ className }: { className?: string }) {
             aria-describedby={errors.subject ? "subject-error" : undefined}
             required
           />
-          <FieldError>{errors.subject}</FieldError>
+          <FieldError id="subject-error">{errors.subject}</FieldError>
         </div>
 
         <div className="sm:col-span-2">
@@ -131,7 +131,7 @@ export function ContactForm({ className }: { className?: string }) {
             aria-describedby={errors.message ? "message-error" : undefined}
             required
           />
-          <FieldError>{errors.message}</FieldError>
+          <FieldError id="message-error">{errors.message}</FieldError>
         </div>
 
         {state.status === "error" && state.message ? (

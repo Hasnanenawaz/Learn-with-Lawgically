@@ -75,46 +75,13 @@ export async function sendContactMessage(
     };
   }
 
-  // 5. Optional Cloudflare Turnstile.
-  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-  if (turnstileSecret) {
-    const token = String(formData.get("cf-turnstile-response") ?? "");
-    if (!token) {
-      return {
-        status: "error",
-        message: "Please complete the verification check and try again.",
-        values,
-      };
-    }
-    const verification = await fetch(
-      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-      {
-        method: "POST",
-        body: new URLSearchParams({ secret: turnstileSecret, response: token }),
-      },
-    )
-      .then((response) => response.json() as Promise<{ success: boolean }>)
-      .catch(() => ({ success: false }));
-
-    if (!verification.success) {
-      return {
-        status: "error",
-        message: "The verification check failed. Please try again.",
-        values,
-      };
-    }
-  }
-
-  // 6. Send.
+  // 5. Send.
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL ?? SITE.email;
   const from = process.env.CONTACT_FROM_EMAIL ?? "onboarding@resend.dev";
 
   if (!apiKey) {
-    console.error(
-      "[contact] RESEND_API_KEY is not set — message was not sent.",
-      parsed.data,
-    );
+    console.error("[contact] RESEND_API_KEY is not set — message was not sent.");
     return {
       status: "error",
       message: `Email is not configured on this deployment yet. Please write to ${SITE.email} directly.`,
